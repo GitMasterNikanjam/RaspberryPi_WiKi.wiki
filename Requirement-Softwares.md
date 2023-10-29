@@ -1,1 +1,1 @@
-There are some requirement software for work with *RaspberryPi* Board.
+There are some requirement software for work with **RaspberryPi** Board.
