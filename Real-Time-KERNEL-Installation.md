@@ -120,13 +120,17 @@ sudo cp arch/arm64/boot/Image /boot/$KERNEL.img
 ```
 uname -srvo
 ```
-or  
+or 
+ 
 ```
 uname -a
 ```
 if something like this 
-**Linux raspberrypi 4.19.71-rt24-v7+ #1 SMP PREEMPT RT Mon Aug 28 09:05:59 +0330 2023 armv7l GNU/Linux**
-appeared, The real-time kernel installation was successful.
+  
+`Linux raspberrypi 4.19.71-rt24-v7+ #1 SMP PREEMPT RT Mon Aug 28 09:05:59 +0330 2023 armv7l GNU/Linux`
+
+appeared, The real-time kernel installation was successful.  
+ 
 ----
 ## Conclusion
 Linux has different kernels tuned for specific purposes such as general desktop computing and IoT devices. The Raspberry Pi OS ships with a kernel tuned for desktop applications. For IoT development, the real-time kernel will provide a more consistent communication with sensors and PWM controlled devices.
