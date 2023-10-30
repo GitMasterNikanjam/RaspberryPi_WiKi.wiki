@@ -65,4 +65,48 @@ If you encounter any issues, check the logs for any error messages using the fol
 journalctl -xe
 ```
 
-Setting up startup programs can vary slightly depending on your Raspberry Pi's configuration and operating system, but these general steps should help you get started.
+Setting up startup programs can vary slightly depending on your Raspberry Pi's configuration and operating system, but these general steps should help you get started.   
+
+To edit the `.bashrc` file to create a startup program on your Raspberry Pi, follow these steps:
+
+1. Open a Terminal:
+   Log in to your Raspberry Pi or open a terminal window if you're already logged in.
+
+2. Navigate to Your Home Directory:
+   By default, the `.bashrc` file is located in your home directory. Use the `cd` command to navigate to your home directory:
+
+   ```bash
+   cd ~
+   ```
+
+3. Edit the `.bashrc` File:
+   You can use a text editor like `nano` to edit the `.bashrc` file. Here's how to open it with `nano`:
+
+   ```bash
+   nano .bashrc
+   ```
+
+4. Add Your Startup Program:
+   Scroll to the end of the `.bashrc` file, and add the command to run your startup program. For example, if you want to run a Python script called "myscript.py" located in your home directory, add the following line:
+
+   ```bash
+   python3 ~/myscript.py
+   ```
+
+   If you want to run a shell script, make sure the script is executable and add a line like:
+
+   ```bash
+   /path/to/your/script.sh
+   ```
+
+5. Save and Exit:
+   Save the changes by pressing `Ctrl + O`, then press Enter. Exit the text editor by pressing `Ctrl + X`.
+
+6. Test the Changes:
+   The changes will take effect the next time you open a terminal or log in. To immediately apply the changes, you can either log out and log back in or run the following command:
+
+   ```bash
+   source ~/.bashrc
+   ```
+
+Your startup program will now run automatically every time you open a terminal or log in. Keep in mind that this method is suitable for running commands in the context of a user's session and may not be ideal for system-wide startup tasks or services. If you need to run something system-wide on boot, consider using `systemd` as described in a previous answer.  
