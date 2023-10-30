@@ -18,4 +18,13 @@ SD Card Formatter is a software tool developed by the SD Association, a non-prof
 Win32Disk Imager is an open-source application that allows users to write disk images to removable storage devices, primarily SD cards and USB drives. It is a popular utility, especially within the Raspberry Pi community, for creating bootable SD cards with operating system images.  
 
 ### VNC Viewer   
-VNC Viewer is a remote desktop client application that allows you to connect to and control another computer over a network. VNC stands for "Virtual Network Computing," and it's a protocol that enables you to access the graphical user interface (GUI) of a remote computer from a different location. VNC Viewer is just one component of the VNC system, with the other part being the VNC Server, which is installed on the computer you want to remotely control.   
+VNC Viewer is a remote desktop client application that allows you to connect to and control another computer over a network. VNC stands for "Virtual Network Computing," and it's a protocol that enables you to access the graphical user interface (GUI) of a remote computer from a different location. VNC Viewer is just one component of the VNC system, with the other part being the VNC Server, which is installed on the computer you want to remotely control.  
+
+### Putty  
+PuTTY is a popular open-source terminal emulator and SSH (Secure Shell) client for Windows and other platforms. It provides a way to access remote servers and network devices securely, making it a valuable tool for system administrators, network engineers, and anyone who needs to connect to remote systems via a command-line interface 
+
+### Wireless Network Watcher  
+Wireless Network Watcher is a free network monitoring tool for Windows developed by NirSoft. This lightweight and simple utility allows you to scan and monitor the devices connected to your wireless network. It provides information about each device, including its IP address, MAC address, device name, and manufacturer details.  
+
+### Win SCP
+WinSCP, which stands for "Windows Secure Copy," is a popular and open-source file transfer application for Windows. It allows users to securely transfer files between local and remote computers using several file transfer protocols, including SCP (Secure Copy Protocol), SFTP (SSH File Transfer Protocol), and FTP (File Transfer Protocol). WinSCP is often used in conjunction with Secure Shell (SSH) for secure and encrypted file transfers.
