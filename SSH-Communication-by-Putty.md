@@ -50,3 +50,7 @@ go to ``` Raspberry Pi Configuration ``` >> ``` Interfaces ``` >> change SSH ena
 ## Enable SSH by put SSH file in SD CARD of Raspberry Pi OS
 **Hint: This way when use that user can not use Graphical Interface Raspberry Pi Desktop View.**   
 At this way just put SSH plain file in SDCARD of Raspberry Pi without any format file and if the file has format eg txt, remove format file. 
+Then reboot Raspberry pi.  
+
+## Enable SSH by Raspberry Pi Imager software 
+Before install the Raspberry Pi OS by Raspberry Pi Imager Software. It can just enable SSH by the Imager Software. That's it. 
