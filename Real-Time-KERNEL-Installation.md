@@ -43,4 +43,18 @@ This tutorial distills the information in the following documents into a step-by
 - [Building the PREEMPT_RT-patched Linux Kernel](https://jack23247.github.io/blog/linux/building-preempt-rt/): This site has helpful information on configuring the kernel. However, it seems to be dated since it is missing a step that enables the real-time kernel menu option.    
 - [Linux RT Kernel](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/): This is the repository for the RT kernel patches.   
 
+1)- Install the required tools to configure and build the kernel.   
 
+```
+sudo apt install git bc bison flex libssl-dev make libncurses5-dev
+```
+2)- Create then change to the directory where the patch will be downloaded and built.   
+
+```
+mkdir --parents ~/source && cd ~/source
+```
+3)- Clone the kernel source for the Raspberry Pi.    
+
+```
+git clone --depth=1 https://github.com/raspberrypi/linux
+```
