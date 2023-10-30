@@ -10,7 +10,7 @@ Access the Configuration Menu: Open the Raspberry Pi configuration menu. You can
 If you're using the Raspberry Pi OS desktop environment, click on the "Raspberry Pi" icon in the upper-left corner, go to "Preferences," and select "Raspberry Pi Configuration."
 If you're using the terminal, you can access the configuration menu by running the following command:
 
-```c
+```css
 sudo raspi-config
 ```
 
@@ -20,12 +20,12 @@ Enable SSH: In the "Interfaces" tab, you'll find an option labeled "SSH." Use th
 
 Exit and Reboot: After enabling SSH, you can exit the Raspberry Pi Configuration menu and reboot your Raspberry Pi to apply the changes. If you're in the terminal, you can reboot by running the following command:
 
-```c++
+```css
 sudo reboot
 ```
 Find the Raspberry Pi's IP Address: You'll need to know the IP address of your Raspberry Pi to connect to it via SSH. You can find the IP address by using the hostname command in the terminal:
 
-```c++
+```css
 hostname -I
 ```
 
@@ -33,7 +33,7 @@ Note down the IP address, as you'll need it to connect to your Raspberry Pi remo
 
 SSH into Your Raspberry Pi: To connect to your Raspberry Pi via SSH, you can use an SSH client. If you're using a Windows PC, you can use a program like PuTTY. If you're on macOS or Linux, you can use the terminal. Here's the basic syntax to connect via SSH:
 
-```c++
+```css
 ssh pi@your_pi_ip_address
 ```
 
