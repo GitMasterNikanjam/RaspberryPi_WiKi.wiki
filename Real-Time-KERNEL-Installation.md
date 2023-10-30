@@ -114,6 +114,12 @@ sudo cp arch/arm64/boot/dts/overlays/README /boot/overlays/
 sudo cp arch/arm64/boot/Image /boot/$KERNEL.img
 
 ```
+Choose the right -jX parameter according to the number of processors that your host computer has. In my case 4.
+-jX option is setting for number of core of cpu to use building kernel.   
+for know how many cpu cores are available for you host computer, use this command:   
+```
+nproc
+```
 
 8)- If no errors have occurred, the final step is to reboot the computer. After the reboot, verify the new kernel by running uname -srvo.
 
