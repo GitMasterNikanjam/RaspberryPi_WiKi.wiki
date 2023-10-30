@@ -58,3 +58,67 @@ mkdir --parents ~/source && cd ~/source
 ```
 git clone --depth=1 https://github.com/raspberrypi/linux
 ```
+
+4)- Get the RT kernel patch and apply it.    
+
+A)- Run the command uname -r to see which version of the Linux kernel you currently have installed. For this tutorial, uname returned “5.15.38-rt41-v8+” therefore, the code below is fetching the closest matching version of the patch.   
+
+B)- Next search the [RT kernel patch site](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/) to find the kernel patch for your kernel version.    
+
+C)- Update the command below with the correct version by replacing the section “/5.15/older/patch-5.15.36-rt41.patch.gz”.   
+
+D)- Unzip the patch.   
+
+E)- Patch the linux kernel with the RT patch. Again, you will need to edit the command to specify the correct version.   
+```
+wget https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.15/older/patch-5.15.36-rt41.patch.gz
+gunzip patch-5.15.36-rt41.patch.gz
+cd linux
+patch -p1 -i ../patch-5.15.36-rt41.patch
+```
+5)- Set the config variables based on this table and the version of your current kernel. This tutorial is building a 64-bit kernel.   
+
+![image](https://github.com/GitMasterNikanjam/RaspberryPi/assets/19185155/3bb1e138-7f67-4e02-b7cc-dcfc0da32341)
+
+```
+KERNEL=kernel8
+make bcm2711_defconfig
+CONFIG_LOCALVERSION="-5.15.36-rt41-patched"
+```
+6)- Using the menu config, follow these steps to configure the kernel for real-time.    
+
+A)- Uncheck “Virtualization” in the main menu   
+B)- Select “General setup —>”   
+C)- Select “Preemption Model (Preemptible Kernel (Low-Latency Desktop)) —>”   
+D)- Check “Fully Preemptible Kernel (Real-Time)”. This is listed if step 5 is completed.   
+E)- Go up a level to “General setup —>”   
+F)- Select “Timers subsystem –>”   
+G)- Uncheck “Old Idle dynticks config” SEE: [Linux PREEMPT-RT kernel tuning example for EPICS IOC](https://epics.anl.gov/tech-talk/2018/msg01803.php)   
+H)- Select “Timer tick handling (Idle dynticks system (tickles idle)) —>”    
+I)- Check “Periodic timer ticks (constant rate, no dynticks)”   
+J)- Save and Exit   
+
+```
+make menuconfig
+```
+
+7)- Build and install the kernel.   
+
+```
+make -j4 Image.gz modules dtbs
+sudo make modules_install
+sudo cp arch/arm64/boot/dts/broadcom/*.dtb /boot/
+sudo cp arch/arm64/boot/dts/overlays/*.dtb* /boot/overlays/
+sudo cp arch/arm64/boot/dts/overlays/README /boot/overlays/
+sudo cp arch/arm64/boot/Image /boot/$KERNEL.img
+
+```
+
+8)- If no errors have occurred, the final step is to reboot the computer. After the reboot, verify the new kernel by running uname -srvo.
+
+```
+uname -srvo
+```
+----
+## Conclusion
+Linux has different kernels tuned for specific purposes such as general desktop computing and IoT devices. The Raspberry Pi OS ships with a kernel tuned for desktop applications. For IoT development, the real-time kernel will provide a more consistent communication with sensors and PWM controlled devices.
