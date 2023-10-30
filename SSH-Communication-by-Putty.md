@@ -10,7 +10,7 @@ Access the Configuration Menu: Open the Raspberry Pi configuration menu. You can
 If you're using the Raspberry Pi OS desktop environment, click on the "Raspberry Pi" icon in the upper-left corner, go to "Preferences," and select "Raspberry Pi Configuration."
 If you're using the terminal, you can access the configuration menu by running the following command:
 
-```css
+```arduino
 sudo raspi-config
 ```
 
