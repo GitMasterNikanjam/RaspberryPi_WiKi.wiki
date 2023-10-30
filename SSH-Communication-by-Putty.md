@@ -3,6 +3,8 @@ Before use SSH by Putty,The SSH should be enabled in raspberry pi os system.**
 
 To enable SSH on a Raspberry Pi, you can follow these steps:
 
+## Enable SSH by raspi-config menue 
+
 1- Power Up Your Raspberry Pi: Make sure your Raspberry Pi is connected to power and running. If it's a fresh installation, you should have it connected to a monitor, keyboard, and mouse for initial setup.
 
 2- Access the Configuration Menu: Open the Raspberry Pi configuration menu. You can do this in one of the following ways:
@@ -39,4 +41,6 @@ ssh pi@your_pi_ip_address
 
 Replace **your_pi_ip_address** with the actual IP address of your Raspberry Pi. By default, the username is "pi," and you'll be prompted for the password you set during the initial setup.
 
-**That's it! You've enabled SSH on your Raspberry Pi, and you can now remotely access and manage it over the network. This is particularly useful for headless Raspberry Pi setups, where you don't have a monitor, keyboard, or mouse connected to the Pi. Instead, you can control it from another computer using SSH.**
+**That's it! You've enabled SSH on your Raspberry Pi, and you can now remotely access and manage it over the network. This is particularly useful for headless Raspberry Pi setups, where you don't have a monitor, keyboard, or mouse connected to the Pi. Instead, you can control it from another computer using SSH.**  
+
+## Enable SSH by Raspberry 
