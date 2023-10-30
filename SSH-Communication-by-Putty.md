@@ -45,4 +45,8 @@ Replace **your_pi_ip_address** with the actual IP address of your Raspberry Pi. 
 
 ## Enable SSH by Raspberry Pi Configuration 
 At this way it is easy to setup ssh enable/disable in Raspberry Pi OS Desktop.    
-go to ```Raspberry Pi Configuration``` >> ```Interfaces``` >> change SSH enable/disable 
+go to ``` Raspberry Pi Configuration ``` >> ``` Interfaces ``` >> change SSH enable/disable   
+
+## Enable SSH by put SSH file in SD CARD of Raspberry Pi OS
+**Hint: This way when use that user can not use Graphical Interface Raspberry Pi Desktop View.**   
+At this way just put SSH plain file in SDCARD of Raspberry Pi without any format file and if the file has format eg txt, remove format file. 
