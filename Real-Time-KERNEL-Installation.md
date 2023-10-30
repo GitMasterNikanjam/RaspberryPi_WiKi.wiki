@@ -34,3 +34,12 @@ You may need to configure your application to run in a real-time priority, takin
 While Preempt-RT improves real-time performance in Linux, it may not achieve the same level of real-time determinism as dedicated real-time operating systems.   
 Careful tuning and system design are often required to make full use of the real-time capabilities provided by Preempt-RT.
 Using Preempt-RT on a Raspberry Pi can be a cost-effective way to harness the benefits of real-time performance in applications that require low-latency and predictable timing. It's particularly useful for hobbyists, researchers, and developers working on real-time embedded systems with Raspberry Pi.   
+
+----
+
+This tutorial distills the information in the following documents into a step-by-step guide. Read these sites to best understand what each step is and how to make adjustments for your setup.
+
+[RaspberryPi – The Linux Kernel](https://www.raspberrypi.com/documentation/computers/linux_kernel.html): This document discusses various ways of building, configuring and patching the kernel. The extra information such as cross-compilation can loose a new reader. This tutorial derives much from this documentation, therefore it is highly advantageous to read this site while following this tutorial.
+[Building the PREEMPT_RT-patched Linux Kernel](https://jack23247.github.io/blog/linux/building-preempt-rt/): This site has helpful information on configuring the kernel. However, it seems to be dated since it is missing a step that enables the real-time kernel menu option.
+[Linux PREEMPT-RT kernel tuning example for EPICS IOC](https://epics.anl.gov/tech-talk/2018/msg01803.php): In addition to switching to a real-time kernel, this site discusses additional tuning options such as switching the system timers for better performance.
+[Linux RT Kernel](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/): This is the repository for the RT kernel patches.
