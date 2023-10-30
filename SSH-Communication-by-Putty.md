@@ -43,4 +43,6 @@ Replace **your_pi_ip_address** with the actual IP address of your Raspberry Pi. 
 
 **That's it! You've enabled SSH on your Raspberry Pi, and you can now remotely access and manage it over the network. This is particularly useful for headless Raspberry Pi setups, where you don't have a monitor, keyboard, or mouse connected to the Pi. Instead, you can control it from another computer using SSH.**  
 
-## Enable SSH by Raspberry 
+## Enable SSH by Raspberry Pi Configuration 
+At this way it is easy to setup ssh enable/disable in Raspberry Pi OS Destktop. 
+go to `Raspberry Pi Configuration` >> `Interfaces` >> change SSH enable/disable 
