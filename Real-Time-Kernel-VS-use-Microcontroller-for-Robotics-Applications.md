@@ -23,6 +23,8 @@ c- Simplicity: Microcontroller HATs are often easier to set up and use for basic
 a- Limited processing power: Microcontrollers are less capable for high-level computation and communication tasks, which may require offloading to a companion computer like a Raspberry Pi.   
 b- Learning curve: If you're not already familiar with microcontrollers, there may be a learning curve involved in programming and interfacing them.   
 
+----
+
 **Ultimately, your decision should be based on your specific project requirements:**   
 
 **If your robotics project involves a combination of complex computation, machine learning, computer vision, or network communication, and you are comfortable with configuring and optimizing real-time kernels, then using a Raspberry Pi with a real-time kernel may be the better choice.**  
