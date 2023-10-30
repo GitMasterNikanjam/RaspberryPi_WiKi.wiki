@@ -2,7 +2,7 @@ A real-time kernel, also known as a real-time operating system (RTOS) or real-ti
 
 Here's an overview of Preempt-RT and its use on the Raspberry Pi:  
 
-**- Preempt-RT**   
+** - Preempt-RT**   
 
 Preempt-RT is not a standalone operating system but rather a set of patches and configurations that can be applied to the Linux kernel. These patches modify the Linux kernel to reduce latency and provide more predictable and deterministic response times, making it suitable for real-time tasks.
 The goal of Preempt-RT is to enable real-time capabilities on a general-purpose operating system like Linux without the need for a dedicated RTOS.
