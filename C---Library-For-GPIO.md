@@ -32,11 +32,29 @@ int main() {
 The bcm2835 library is a lower-level library for GPIO control on Raspberry Pi. It provides direct register-level access to the Broadcom BCM2835 GPIO controller, which is used on Raspberry Pi boards. This library is more suitable for those who need low-level control and want to write highly optimized code. It can also be used for interfacing with SPI and I2C devices.  
 
 To use bcm2835, you'll need to download and install it manually:  
-```c++
+```bash
 wget http://www.airspayce.com/mikem/bcm2835/bcm2835-1.68.tar.gz
 tar xvfz bcm2835-1.68.tar.gz
 cd bcm2835-1.68
 ./configure
 make
 sudo make install
+```  
+Example C++ code snippet using bcm2835:  
+```c++
+#include <bcm2835.h>
+
+int main() {
+    if (!bcm2835_init())
+        return 1;
+
+    bcm2835_gpio_fsel(RPI_GPIO_P1_12, BCM2835_GPIO_FSEL_OUTP);
+    bcm2835_gpio_write(RPI_GPIO_P1_12, HIGH);
+    bcm2835_delay(1000);
+    bcm2835_gpio_write(RPI_GPIO_P1_12, LOW);
+
+    bcm2835_close();
+    return 0;
+}
 ```
+**Both WiringPi and bcm2835 are well-documented and widely used libraries, but WiringPi is often recommended for its higher-level abstractions and ease of use, while bcm2835 is preferred for low-level, optimized applications. Your choice between the two will depend on your project requirements and your familiarity with GPIO programming on the Raspberry Pi.**
