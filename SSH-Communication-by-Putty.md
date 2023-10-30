@@ -1,5 +1,5 @@
-For connect to Raspberry Pi terminal console, It can do by putty software. 
-Before use SSH by Putty,The SSH should be enabled in raspberry pi os system.  
+**For connect to Raspberry Pi terminal console, It can do by putty software. 
+Before use SSH by Putty,The SSH should be enabled in raspberry pi os system.**  
 
 To enable SSH on a Raspberry Pi, you can follow these steps:
 
@@ -31,7 +31,7 @@ hostname -I
 
 Note down the IP address, as you'll need it to connect to your Raspberry Pi remotely.
 
-SSH into Your Raspberry Pi: To connect to your Raspberry Pi via SSH, you can use an SSH client. If you're using a Windows PC, you can use a program like PuTTY. If you're on macOS or Linux, you can use the terminal. Here's the basic syntax to connect via SSH:
+5- SSH into Your Raspberry Pi: To connect to your Raspberry Pi via SSH, you can use an SSH client. If you're using a Windows PC, you can use a program like PuTTY. If you're on macOS or Linux, you can use the terminal. Here's the basic syntax to connect via SSH:
 
 ```css
 ssh pi@your_pi_ip_address
@@ -39,4 +39,4 @@ ssh pi@your_pi_ip_address
 
 Replace **your_pi_ip_address** with the actual IP address of your Raspberry Pi. By default, the username is "pi," and you'll be prompted for the password you set during the initial setup.
 
-That's it! You've enabled SSH on your Raspberry Pi, and you can now remotely access and manage it over the network. This is particularly useful for headless Raspberry Pi setups, where you don't have a monitor, keyboard, or mouse connected to the Pi. Instead, you can control it from another computer using SSH.
+**That's it! You've enabled SSH on your Raspberry Pi, and you can now remotely access and manage it over the network. This is particularly useful for headless Raspberry Pi setups, where you don't have a monitor, keyboard, or mouse connected to the Pi. Instead, you can control it from another computer using SSH.**
