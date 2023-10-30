@@ -3,9 +3,9 @@ Before use SSH by Putty,The SSH should be enabled in raspberry pi os system.
 
 To enable SSH on a Raspberry Pi, you can follow these steps:
 
-Power Up Your Raspberry Pi: Make sure your Raspberry Pi is connected to power and running. If it's a fresh installation, you should have it connected to a monitor, keyboard, and mouse for initial setup.
+1- Power Up Your Raspberry Pi: Make sure your Raspberry Pi is connected to power and running. If it's a fresh installation, you should have it connected to a monitor, keyboard, and mouse for initial setup.
 
-Access the Configuration Menu: Open the Raspberry Pi configuration menu. You can do this in one of the following ways:
+2- Access the Configuration Menu: Open the Raspberry Pi configuration menu. You can do this in one of the following ways:
 
 If you're using the Raspberry Pi OS desktop environment, click on the "Raspberry Pi" icon in the upper-left corner, go to "Preferences," and select "Raspberry Pi Configuration."
 If you're using the terminal, you can access the configuration menu by running the following command:
@@ -14,7 +14,7 @@ If you're using the terminal, you can access the configuration menu by running t
 sudo raspi-config
 ```
 
-Navigate to the Interfacing Options: In the Raspberry Pi Configuration menu, go to the "Interfaces" tab using the arrow keys and press Enter.
+3- Navigate to the Interfacing Options: In the Raspberry Pi Configuration menu, go to the "Interfaces" tab using the arrow keys and press Enter.
 
 Enable SSH: In the "Interfaces" tab, you'll find an option labeled "SSH." Use the arrow keys to select "SSH" and press Enter. You'll be asked if you want to enable SSH. Confirm by selecting "Yes."
 
@@ -23,7 +23,7 @@ Exit and Reboot: After enabling SSH, you can exit the Raspberry Pi Configuration
 ```css
 sudo reboot
 ```
-Find the Raspberry Pi's IP Address: You'll need to know the IP address of your Raspberry Pi to connect to it via SSH. You can find the IP address by using the hostname command in the terminal:
+4- Find the Raspberry Pi's IP Address: You'll need to know the IP address of your Raspberry Pi to connect to it via SSH. You can find the IP address by using the hostname command in the terminal:
 
 ```css
 hostname -I
