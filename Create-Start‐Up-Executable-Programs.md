@@ -67,6 +67,8 @@ journalctl -xe
 
 Setting up startup programs can vary slightly depending on your Raspberry Pi's configuration and operating system, but these general steps should help you get started.   
 
+---- 
+
 To edit the `.bashrc` file to create a startup program on your Raspberry Pi, follow these steps:
 
 1. Open a Terminal:
