@@ -15,6 +15,10 @@ sudo apt-get install wiringpi
 
 You can then compile C/C++ programs using WiringPi with the `-lwiringPi` flag.
 
+```
+gcc -o test test.c -l wiringPi
+```
+
 Example C++ code snippet using WiringPi: 
 ```c++
 #include <wiringPi.h>
