@@ -183,16 +183,15 @@ Open a terminal on your Raspberry Pi.
 
 Run cyclictest with your desired parameters. Here's an example of how to use it:   
 ```
-sudo cyclictest -t1 -p 80 -n -i 10000 -l 10000
+sudo cyclictest -t1 -p 80 -i 10000 -l 10000
 ```
 - -t1: Specifies that a single real-time thread should be created.   
 - -p 80: Sets the priority of the real-time thread to 80 (adjust this value based on your specific setup).   
-- -n: Disables automatic thread affinity to CPU cores.   
 - -i 10000: The test will run for 10,000,000,000 nanoseconds (10 seconds).   
 - -l 10000: Specifies that 10,000,000,000 nanoseconds (10 seconds) should be the sleep time between iterations.   
 Observe the output. You'll see output that includes various latency statistics, such as the maximum latency, minimum latency, and standard deviation. For example:   
 ```
-# /usr/sbin/cyclictest -t1 -p 80 -n -i 10000 -l 10000
+# /usr/sbin/cyclictest -t1 -p 80 -i 10000 -l 10000
 # T: 0 ( 2531) P:80 I:10000 C: 10000 Min:   11 Act:   13 Avg:   13 Max:   53
 ```
 In this example, the test ran for 10 seconds (-i 10000), and the maximum latency observed was 53 microseconds. You can adjust the parameters based on your requirements, such as the duration of the test, thread priority, and sleep time.   
