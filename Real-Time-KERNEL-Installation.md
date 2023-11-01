@@ -161,13 +161,16 @@ Could not resolve 'debian.map.fastlydns.net' Could not resolve 'deb.debian.org'
 E: Failed to fetch http://deb.debian.org/debian/pool/main/r/rt-tests/rt-tests_2.4-1_arm64.deb  Could not resolve 'debian.map.fastlydns.net' Could not resolve 'deb.debian.org'
 E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
 ```
-you should change `/etc/apt/sources.list` file with this command:   
+you should edit `/etc/apt/sources.list` file : 
+  
 ```
 sudo nano /etc/apt/sources.list
 ```
+
 Use a different mirror: Sometimes, the default package mirror.  
 
-*Verify Installation:* After the installation is complete, you can verify that RT-tests are installed by running the cyclictest command. For example:  
+**Verify Installation:** After the installation is complete, you can verify that RT-tests are installed by running the cyclictest command. For example:
+  
 ```
 cyclictest --help
 ```
