@@ -167,15 +167,8 @@ nproc
 
 **Note:**   
  The last line returned after installing modules_install reports the kernel version that you compiled, e.g.:   
-
-DEPMOD  4.14.52-rt34-v7+
 ```
-
-sudo cp arch/arm64/boot/dts/broadcom/*.dtb /boot/
-sudo cp arch/arm64/boot/dts/overlays/*.dtb* /boot/overlays/
-sudo cp arch/arm64/boot/dts/overlays/README /boot/overlays/
-sudo cp arch/arm64/boot/Image /boot/$KERNEL.img
-
+DEPMOD  4.14.52-rt34-v7+
 ```
 You are going to need this information for the kernel deployment.   
 
