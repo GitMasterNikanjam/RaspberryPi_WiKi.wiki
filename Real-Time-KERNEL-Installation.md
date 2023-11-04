@@ -49,6 +49,16 @@ This tutorial distills the information in the following documents into a step-by
 ```
 sudo apt install git bc bison flex libssl-dev make libncurses5-dev
 ```
+
+Install the 32-bit Toolchain for a 32-bit Kernel   
+```
+sudo apt install crossbuild-essential-armhf
+```
+Install the 64-bit Toolchain for a 64-bit Kernel  
+``` 
+sudo apt install crossbuild-essential-arm64
+```
+
 2)- To start in a clean way, make a subdirectory, e.g. rpi-kernel under your home directory: 
 
 ```
@@ -97,6 +107,10 @@ You need to set the following variable before starting to configure and/or compi
 ~/rpi-kernel$ export INSTALL_DTBS_PATH=~/rpi-kernel/rt-kernel
 ```
 
+**Note:**  
+. For 32-bit Configs set ```CROSS_COMPILE=arm-linux-gnueabihf-```   
+. For 64-bit Configs set ```CROSS_COMPILE=aarch64-linux-gnu-```   
+
 5)- Set the config variables based on this table and the version of your current kernel. This tutorial is building a 64-bit kernel.   
 
 ![image](https://github.com/GitMasterNikanjam/RaspberryPi/assets/19185155/3bb1e138-7f67-4e02-b7cc-dcfc0da32341)
@@ -106,7 +120,7 @@ for example:
 ~/rpi-kernel$ KERNEL=kernel8
 ~/rpi-kernel$ cd linux
 ~/rpi-kernel/linux$ make bcm2711_defconfig
-~/rpi-kernel/linux$ CONFIG_LOCALVERSION="-5.15.36-rt41-patched"
+~/rpi-kernel/linux$ CONFIG_LOCALVERSION="MY_CUSTOM_KERNEL"
 ```
 The variables set the following:  
 
@@ -171,12 +185,38 @@ nproc
 DEPMOD  4.14.52-rt34-v7+
 ```
 You are going to need this information for the kernel deployment.   
+    
+Then, make just a blob of data at the end of the kernel image typing:  
+```
+~/rpi-kernel/linux$ mkdir $INSTALL_MOD_PATH/boot/
+~/rpi-kernel/linux$ mkdir $INSTALL_MOD_PATH/boot/firmware/
+~/rpi-kernel/linux$ mkdir $INSTALL_MOD_PATH/boot/fimware/overlays/
+```  
 
-Then, make just a blob of data at the end of the kernel image typing:    
+For the 32-bit kernel:   
 ```
-~/rpi-kernel/linux$ mkdir $INSTALL_MOD_PATH/boot
-~/rpi-kernel/linux$ ./scripts/mkknlimg ./arch/arm/boot/zImage $INSTALL_MOD_PATH/boot/$KERNEL.img
+~/rpi-kernel/linux$ sudo cp arch/arm/boot/dts/*.dtb $INSTALL_MOD_PATH/boot/firmware/
+~/rpi-kernel/linux$ sudo cp arch/arm/boot/dts/overlays/*.dtb* $INSTALL_MOD_PATH/boot/firmware/overlays/
+~/rpi-kernel/linux$ sudo cp arch/arm/boot/dts/overlays/README $INSTALL_MOD_PATH/boot/firmware/overlays/
+~/rpi-kernel/linux$ sudo cp arch/arm/boot/zImage $INSTALL_MOD_PATH/boot/firmware/$KERNEL.img
 ```
+
+For the 64-bit kernel:    
+```
+~/rpi-kernel/linux$ sudo cp arch/arm64/boot/dts/broadcom/*.dtb $INSTALL_MOD_PATH/boot/firmware/
+~/rpi-kernel/linux$ sudo cp arch/arm64/boot/dts/overlays/*.dtb* $INSTALL_MOD_PATH/boot/firmware/overlays/
+~/rpi-kernel/linux$ sudo cp arch/arm64/boot/dts/overlays/README $INSTALL_MOD_PATH/boot/firmware/overlays/
+~/rpi-kernel/linux$ sudo cp arch/arm64/boot/Image.gz $INSTALL_MOD_PATH/boot/firmware/$KERNEL.img
+```
+
+Another option is to copy the kernel into the same place, but with a different filename - for instance, kernel-myconfig.img - rather than overwriting the kernel.img file. You can then edit the config.txt file to select the kernel that the Raspberry Pi will boot:       
+```
+kernel=kernel-myconfig.img
+```
+This has the advantage of keeping your custom kernel separate from the stock kernel image managed by the system and any automatic update tools, and allowing you to easily revert to a stock kernel in the event that your kernel cannot boot.   
+
+Finally, plug the card into the Raspberry Pi and boot it!   
+
 **Transfer the Kernel**   
 
 After the compilation is completed, compress all files to tranfer them to the Raspberry Pi (read the item 5 of "Tips and Solutions" if you want that your Preempt-RT patched kernel lives alongside your normal kernel):    
