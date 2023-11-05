@@ -41,7 +41,6 @@ This tutorial distills the information in the following documents into a step-by
 
 - (https://github.com/raspberrypi/linux): Kernel source tree for Raspberry Pi-provided kernel builds.  
 - [RaspberryPi – The Linux Kernel](https://www.raspberrypi.com/documentation/computers/linux_kernel.html): This document discusses various ways of building, configuring and patching the kernel. The extra information such as cross-compilation can loose a new reader. This tutorial derives much from this documentation, therefore it is highly advantageous to read this site while following this tutorial.   
-- [Building the PREEMPT_RT-patched Linux Kernel](https://jack23247.github.io/blog/linux/building-preempt-rt/): This site has helpful information on configuring the kernel. However, it seems to be dated since it is missing a step that enables the real-time kernel menu option.    
 - [Linux RT Kernel](https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/): This is the repository for the RT kernel patches.   
 
 1)- Install the required tools to configure and build the kernel.   
