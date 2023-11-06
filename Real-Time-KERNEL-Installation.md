@@ -121,6 +121,15 @@ for example:
 ~/rpi-kernel/linux$ make bcm2711_defconfig
 ~/rpi-kernel/linux$ CONFIG_LOCALVERSION="MY_CUSTOM_KERNEL"
 ```
+**Customising the Kernel Version Using LOCALVERSION**    
+In addition to your kernel configuration changes, you may wish to adjust the LOCALVERSION to ensure your new kernel does not receive the same version string as the upstream kernel. This both clarifies you are running your own kernel in the output of uname and ensures existing modules in /lib/modules are not overwritten.    
+
+To do so, change the following line in .config:     
+```
+CONFIG_LOCALVERSION="-v7l-MY_CUSTOM_KERNEL"
+```  
+You can also change that setting graphically as shown in [the kernel configuration instructions](https://www.raspberrypi.com/documentation/computers/linux_kernel.html#configuring-the-kernel). It is located in "General setup" => "Local version - append to kernel release".    
+
 The variables set the following:  
 
 **ARCH:** the system architecture;   
@@ -344,4 +353,5 @@ Keep in mind that cyclictest is a basic tool for measuring latency, and you may 
 
 ## Conclusion
 Linux has different kernels tuned for specific purposes such as general desktop computing and IoT devices. The Raspberry Pi OS ships with a kernel tuned for desktop applications. For IoT development, the real-time kernel will provide a more consistent communication with sensors and PWM controlled devices.      
+
 
