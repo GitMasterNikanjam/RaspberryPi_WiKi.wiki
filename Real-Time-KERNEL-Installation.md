@@ -198,7 +198,7 @@ Then, make just a blob of data at the end of the kernel image typing:
 ```
 ~/rpi-kernel/linux$ mkdir $INSTALL_MOD_PATH/boot/
 ~/rpi-kernel/linux$ mkdir $INSTALL_MOD_PATH/boot/firmware/
-~/rpi-kernel/linux$ mkdir $INSTALL_MOD_PATH/boot/fimware/overlays/
+~/rpi-kernel/linux$ mkdir $INSTALL_MOD_PATH/boot/firmware/overlays/
 ```  
 
 For the 32-bit kernel:   
