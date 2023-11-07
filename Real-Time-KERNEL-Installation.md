@@ -116,9 +116,9 @@ You need to set the following variable before starting to configure and/or compi
 
 5)- Set the config variables based on this table and the version of your current kernel. This tutorial is building a 64-bit kernel.   
 
-| 32bit Kernel | 32bit Kernel   | 32bit Kernel  | 64bit Kernel |
+| 32bit Kernel | 32bit Kernel   |  32bit Kernel  | 64bit Kernel |
 |   :---:      |     :---:      |    :---:      |    :---:     |
-| Raspberry Pi1, Zero and Zero1 | Raspberry Pi2, 3, 3+ and Zero 2W | Raspberry Pi 4, and 400 | Raspberry Pi 3, 3+, 4, 400 and Zero 2W |
+| Raspberry Pi1, Zero and Zero1 | Raspberry Pi2, 3, 3+ and Zero 2W |   Raspberry Pi 4, and 400  | Raspberry Pi 3, 3+, 4, 400 and Zero 2W |
 | KERNEL=kernel  | KERNEL=kernel7  | KERNEL=kernel7l  | KERNEL=kernel8  |
 |make bcmrpi_defconfig | make bcm2709_defconfig | make bcm2711_defconfig | make bcm2711_defconfig |
 
