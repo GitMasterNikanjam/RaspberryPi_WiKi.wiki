@@ -118,6 +118,11 @@ You need to set the following variable before starting to configure and/or compi
 
 ![image](https://github.com/GitMasterNikanjam/RaspberryPi/assets/19185155/3bb1e138-7f67-4e02-b7cc-dcfc0da32341)
 
+| 32bit Kernel | 32bit Kernel   | 32bit Kernel  | 64bit Kernel |
+|   :---:      |     :---:      |    :---:      |    :---:     |
+| Raspberry Pi1, Zero and Zero1   | git status     | git status    |
+| git diff     | git diff       | git diff      |
+
 for example for 64bit Raspberry Pi 4:
 ```
 ~/rpi-kernel$ KERNEL=kernel8
