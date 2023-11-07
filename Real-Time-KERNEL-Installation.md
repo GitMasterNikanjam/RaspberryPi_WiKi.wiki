@@ -99,22 +99,26 @@ patch -p1 -i ../patch-5.15.36-rt41.patch
 ```
 You need to set the following variable before starting to configure and/or compile the kernel source:   
 
+. For 32-bit Configs:
 ```
 ~/rpi-kernel$ export ARCH=arm
 ~/rpi-kernel$ export CROSS_COMPILE=arm-linux-gnueabihf-
 ~/rpi-kernel$ export INSTALL_MOD_PATH=~/rpi-kernel/rt-kernel
 ~/rpi-kernel$ export INSTALL_DTBS_PATH=~/rpi-kernel/rt-kernel
 ```
-
-**Note:**  
-. For 32-bit Configs set ```CROSS_COMPILE=arm-linux-gnueabihf-```   
-. For 64-bit Configs set ```CROSS_COMPILE=aarch64-linux-gnu-```   
+. For 64-bit Configs:
+```
+~/rpi-kernel$ export ARCH=arm64
+~/rpi-kernel$ export CROSS_COMPILE=aarch64-linux-gnu-```   
+~/rpi-kernel$ export INSTALL_MOD_PATH=~/rpi-kernel/rt-kernel
+~/rpi-kernel$ export INSTALL_DTBS_PATH=~/rpi-kernel/rt-kernel
+```
 
 5)- Set the config variables based on this table and the version of your current kernel. This tutorial is building a 64-bit kernel.   
 
 ![image](https://github.com/GitMasterNikanjam/RaspberryPi/assets/19185155/3bb1e138-7f67-4e02-b7cc-dcfc0da32341)
 
-for example:
+for example for 64bit Raspberry Pi 4:
 ```
 ~/rpi-kernel$ KERNEL=kernel8
 ~/rpi-kernel$ cd linux
@@ -126,7 +130,7 @@ In addition to your kernel configuration changes, you may wish to adjust the LOC
 
 To do so, change the following line in .config:     
 ```
-CONFIG_LOCALVERSION="-v7l-MY_CUSTOM_KERNEL"
+CONFIG_LOCALVERSION="-MY_CUSTOM_KERNEL"
 ```  
 You can also change that setting graphically as shown in [the kernel configuration instructions](https://www.raspberrypi.com/documentation/computers/linux_kernel.html#configuring-the-kernel). It is located in "General setup" => "Local version - append to kernel release".    
 
@@ -217,8 +221,10 @@ For the 64-bit kernel:
 ~/rpi-kernel/linux$ sudo cp arch/arm64/boot/Image.gz $INSTALL_MOD_PATH/boot/firmware/$KERNEL.img
 ```
 
-Another option is to copy the kernel into the same place, but with a different filename - for instance, kernel-myconfig.img - rather than overwriting the kernel.img file. You can then edit the config.txt file to select the kernel that the Raspberry Pi will boot:       
+Another option is to copy the kernel into the same place, but with a different filename - for instance, kernel-myconfig.img - rather than overwriting the `$KERNEL.img` file. You can then edit the `/boot/config.txt` file to select the kernel that the Raspberry Pi will boot:       
 ```
+~$ sudo nano /boot/config.txt   
+# Add the following option:
 kernel=kernel-myconfig.img
 ```
 This has the advantage of keeping your custom kernel separate from the stock kernel image managed by the system and any automatic update tools, and allowing you to easily revert to a stock kernel in the event that your kernel cannot boot.   
@@ -232,10 +238,10 @@ After the compilation is completed, compress all files to tranfer them to the Ra
 ~/rpi-kernel/linux$ cd $INSTALL_MOD_PATH
 ~/rpi-kernel/rt-kernel$ tar czf ../rt-kernel.tgz *
 ```
-Then, transfer the resulting '.tgz' file to the Raspberry Pi using scp and your ssh credentials:  
+Then, transfer the resulting '.tgz' file to the Desktop Raspberry Pi using scp and your ssh credentials:  
 ```
 ~/rpi-kernel/rt-kernel$ cd ..
-~/rpi-kernel$ scp rt-kernel.tgz pi@<ipaddress>:/tmp
+~/rpi-kernel$ scp rt-kernel.tgz pi@<ipaddress>:~/Desktop/tmp
 ```
 Change <ipaddress> to the corresponding IP of your Raspberry Pi.  
 
@@ -244,31 +250,19 @@ Before you start doing this, be sure that you've already saved the important dat
 
 If you are sure to continue, type the following on the Raspberry Pi:    
 ```
-~$ cd /tmp
-/tmp$ tar xzf rt-kernel.tgz
-/tmp$ cd boot
-/tmp/boot$ sudo cp -rd * /boot/
-/tmp/boot$ cd ../lib
-/tmp/lib$ sudo cp -dr * /lib/
-# thanks for your comment Bart!
-/tmp/lib$ cd ../overlays
-/tmp/overlays$ sudo cp -d * /boot/overlays
-/tmp/overlays$ cd ..
-/tmp$ sudo cp -d bcm* /boot/
+~$ cd ~/Desktop/tmp
+~/Desktop/tmp$ tar xzf rt-kernel.tgz
+~/Desktop/tmp$ cd boot
+~/Desktop/tmp/boot$ sudo cp firmware/*.dtb /boot/
+~/Desktop/tmp/boot$ sudo cp firmware/overlays/*.dtb* /boot/overlays/
+~/Desktop/tmp/boot$ sudo cp firmware/overlays/README /boot/overlays/
+~/Desktop/tmp/boot$ sudo cp firmware/kernel-myconfig.img /boot/
 ```
 Add the following entry to /boot/config.txt:   
-
-    Raspberry Pi 1/1.2 B(+), A(+), Zero (W):   
-Raspberry Pi 1/1.2 B(+), A(+), Zero (W):  
-```
-# Add the following option:
-kernel=vmlinuz-4.14.52-rt34+
-```
-Raspberry Pi 2, 3 B(+):  
 ```
 ~$ sudo nano /boot/config.txt   
 # Add the following option:
-kernel=vmlinuz-4.14.52-rt34-v7+
+kernel=kernel-myconfig.img
 ```
 Change the version number corresponding to the kernel version that you've compiled.   
 
