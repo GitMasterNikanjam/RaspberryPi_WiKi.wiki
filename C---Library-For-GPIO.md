@@ -35,7 +35,23 @@ int main() {
 ## bcm2835
 The bcm2835 library is a lower-level library for GPIO control on Raspberry Pi. It provides direct register-level access to the Broadcom BCM2835 GPIO controller, which is used on Raspberry Pi boards. This library is more suitable for those who need low-level control and want to write highly optimized code. It can also be used for interfacing with SPI and I2C devices.  
 
-To use bcm2835, you'll need to download and install it manually:  
+To use bcm2835, you'll need to download and install it manually:   
+
+**1- Update your Raspberry Pi:**   
+Before installing any new software, it's a good idea to make sure your package lists are up to date. Open a terminal and run the following commands:   
+```bash
+sudo apt-get update
+sudo apt-get upgrade
+```
+**2- Install the necessary dependencies:**    
+The bcm2835 library has some dependencies that you need to install first:   
+```bash
+sudo apt-get install libi2c-dev
+sudo apt-get install libx11-dev
+```
+**3- Download and install the bcm2835 library:**   
+You can download the latest version of the bcm2835 library from the [official website](http://www.airspayce.com/mikem/bcm2835/). Once downloaded, unzip the archive, navigate to the directory, and follow these steps:   
+ 
 ```bash
 wget http://www.airspayce.com/mikem/bcm2835/bcm2835-1.68.tar.gz
 tar xvfz bcm2835-1.68.tar.gz
@@ -44,6 +60,8 @@ cd bcm2835-1.68
 make
 sudo make install
 ```  
+The configure script ensures that the library is configured for your system, and make compiles the source code.   
+
 Example C++ code snippet using bcm2835:  
 ```c++
 #include <bcm2835.h>
