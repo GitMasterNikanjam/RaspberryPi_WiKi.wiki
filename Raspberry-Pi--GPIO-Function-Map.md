@@ -1,4 +1,8 @@
-it can see Alternate Functions for GPIO with command this:   
+On a Raspberry Pi, the default state of a GPIO (General Purpose Input/Output) pin is generally set to be an input. When the Raspberry Pi boots up, all GPIO pins are configured as inputs with a pull-up or pull-down resistor enabled, depending on the default configuration.  
+
+The specific default state may depend on the model of the Raspberry Pi and the configuration settings in the firmware or operating system. It's a good practice to assume that GPIO pins are in an input state unless your code explicitly sets them to output or changes their configuration.   
+
+It can see Alternate Functions for GPIO with command this:   
 ```bash 
 $ raspi-gpio funcs
 ```
