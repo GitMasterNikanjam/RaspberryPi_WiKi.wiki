@@ -3,7 +3,8 @@ Welcome to the RaspberryPi wiki!
 # Reference Manual
 [Rapberry Pi 4 B Reference Manual](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Rapberry-Pi-4-B-Reference-Manual)   
 [Raspberry Pi 3 B Reference Manual](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Raspberry-Pi-3-B-Reference-Manual)    
-[Raspberry Pi GPIO Function Map](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Raspberry-Pi--GPIO-Function-Map)    
+[Raspberry Pi GPIO Function Map](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Raspberry-Pi--GPIO-Function-Map)   
+[GPIO Pin Map](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/GPIO-Pin-Map) 
 
 # Useful Libraries
 [C Library For GPIO](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/C---Library-For-GPIO)   
