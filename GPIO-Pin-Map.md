@@ -3,9 +3,9 @@ You can use the gpio readall command to display a table of the GPIO pin mappings
 Open a terminal on your Raspberry Pi.   
 
 Run the following command:    
-'''bash
+```bash
 gpio readall
-'''bash  
+```bash  
 This command will display a table showing the GPIO pin mappings for various numbering schemes, including physical pin numbers, WiringPi pin numbers, and Broadcom SOC channel numbers.   
 
 The output will look something like this:     
