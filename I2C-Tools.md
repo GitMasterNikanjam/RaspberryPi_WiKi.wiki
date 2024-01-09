@@ -76,7 +76,7 @@ Keep in mind that not all detected addresses correspond to actual devices. Some 
 
 When building a custom kernel for a Raspberry Pi and you intend to use I2C, you need to make sure that the necessary I2C modules are included in the kernel configuration. The I2C modules for Raspberry Pi are part of the kernel configuration under the "Device Drivers" section. Here are the steps to configure I2C support in a custom kernel:    
 
-**1- Access Kernel Configuration:|**   
+**1- Access Kernel Configuration:**   
 Navigate to the kernel source directory and run the kernel configuration tool. The exact command might vary depending on your kernel version, but it is typically one of the following:       
 
 ```bash
