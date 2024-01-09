@@ -24,4 +24,5 @@ Welcome to the RaspberryPi wiki!
 # Other Topics
 [SSH Communication](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/SSH-Communication)   
 [VNC Server for Raspberry Pi](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/VNC-Server-for-Raspberry-Pi) 
-[Ubuntu Update Temporary failure resolving](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Ubuntu-Update-Temporary-failure-resolving)    
+[Ubuntu Update Temporary failure resolving](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Ubuntu-Update-Temporary-failure-resolving)  
+[I2C Tools](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/I2C-Tools)  
