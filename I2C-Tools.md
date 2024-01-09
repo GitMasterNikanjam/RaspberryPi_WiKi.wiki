@@ -38,7 +38,41 @@ sudo i2cset -y <bus_number> <device_address> <register> <value>
 ```
 Replace <bus_number> with the I2C bus number, <device_address> with the device's address, <register> with the register you want to write to, and <value> with the data you want to write.   
 
-These tools provide a convenient way to interact with I2C devices connected to your Raspberry Pi, making it easier to communicate with sensors, displays, and other peripherals that use the I2C protocol.    
+These tools provide a convenient way to interact with I2C devices connected to your Raspberry Pi, making it easier to communicate with sensors, displays, and other peripherals that use the I2C protocol.  
+
+-----------------------------
+
+To scan and identify all the I2C devices connected to your Raspberry Pi, you can use the i2cdetect command. Here's the basic syntax:  
+
+```bash
+sudo i2cdetect -y <bus_number>
+```
+Replace <bus_number> with the actual I2C bus number. For most recent Raspberry Pi models, it is typically 1, and for older models, it may be 0. To check your Raspberry Pi's I2C bus number, you can use the following command:   
+
+```bash
+ls /dev/i2c*
+```
+Now, let's assume your I2C bus number is 1. You would run:   
+
+```bash
+sudo i2cdetect -y 1
+```
+This command will scan the I2C bus and display a grid with addresses and corresponding devices. It uses a hexadecimal format, and common I2C device addresses might appear as 0x20, 0x21, 0x27, etc. The grid will show which addresses have devices connected. If a device is present, its address will be displayed; otherwise, it will show '--'.    
+
+For example:     
+
+```bash
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+20: -- -- -- -- -- -- -- 27 -- -- -- -- -- -- -- --
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+```
+In this example, a device with address 0x27 is present on the I2C bus.    
+
+Keep in mind that not all detected addresses correspond to actual devices. Some addresses might be reserved, and others may not have any device connected. Refer to the datasheets of your I2C devices to confirm their addresses.   
+
+----------------------------- 
 
 
 
