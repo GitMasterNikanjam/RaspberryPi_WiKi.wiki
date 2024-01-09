@@ -74,7 +74,44 @@ Keep in mind that not all detected addresses correspond to actual devices. Some 
 
 ----------------------------- 
 
+When building a custom kernel for a Raspberry Pi and you intend to use I2C, you need to make sure that the necessary I2C modules are included in the kernel configuration. The I2C modules for Raspberry Pi are part of the kernel configuration under the "Device Drivers" section. Here are the steps to configure I2C support in a custom kernel:    
 
+**1- Access Kernel Configuration:|**   
+Navigate to the kernel source directory and run the kernel configuration tool. The exact command might vary depending on your kernel version, but it is typically one of the following:       
+
+```bash
+make menuconfig  # For text-based configuration
+```
+or
+```bash
+make xconfig  # For graphical configuration (requires graphical environment)
+```
+**2- Navigate to Device Drivers:**    
+Inside the kernel configuration tool, navigate to the "Device Drivers" section. I2C support is usually located under "Device Drivers" -> "I2C support".   
+
+**3- Enable I2C Support:**       
+Enable the core I2C support and any specific I2C adapter or device drivers you need. Commonly used options include:   
+
+- **I2C Support:** Enable this option to include the core I2C support.
+- **I2C Device Interface**: Enable this option if you want to use I2C devices.
+- Select the appropriate I2C adapter driver(s) for your hardware. For Raspberry Pi, you'll likely need **BCM2835 I2C Controller** or **BCM2835 BSC I2C**.   
+
+**4- Save Configuration:**   
+Save the configuration and exit the configuration tool.   
+
+**5- Build and Install the Kernel:**    
+After configuring the kernel, proceed to build and install it. The exact commands can vary depending on your build environment, but it typically involves running:    
+```bash
+make
+sudo make modules_install
+sudo make install
+```
+**6- Reboot:**     
+After installing the new kernel, reboot your Raspberry Pi to use the updated kernel.    
+
+Once the system reboots with the custom kernel, you should have I2C support available, and you can use the **i2cdetect**, **i2cget**, and other tools to interact with I2C devices.     
+
+Keep in mind that the specific options and menu structure may vary slightly depending on your kernel version. Always refer to the documentation and configuration options available for your particular kernel source.    
 
 
 
