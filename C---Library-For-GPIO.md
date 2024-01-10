@@ -12,6 +12,20 @@ To install WiringPi on your Raspberry Pi, you can use the following commands:
 sudo apt-get update
 sudo apt-get install wiringpi
 ```
+Another way to install manually WirringPi library from source at github. clone source and build it:   
+```bash
+# Clone the WiringPi repository from GitHub
+git clone https://github.com/WiringPi/WiringPi.git
+
+# Navigate to the WiringPi directory
+cd WiringPi
+
+# Build and install WiringPi
+./build
+
+# Check if WiringPi was installed successfully
+gpio -v
+```
 
 You can then compile C/C++ programs using WiringPi with the `-lwiringPi` flag.
 
