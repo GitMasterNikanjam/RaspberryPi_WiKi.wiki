@@ -9,6 +9,7 @@ Welcome to the RaspberryPi wiki!
 # Useful Libraries
 [C Library For GPIO](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/C---Library-For-GPIO)   
 [csignal Library](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/csignal-Library)   
+[i2c‐dev library](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/i2c%E2%80%90dev-library)
 
 # Utility Softwares
 [Initial Requirement Softwares](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Initial-Requirement-Softwares)     
