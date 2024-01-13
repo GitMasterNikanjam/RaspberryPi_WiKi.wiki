@@ -163,3 +163,16 @@ int main() {
     return 0;
 }
 ```
+
+those additional headers are necessary for working with file operations and ioctl calls in C. Here's a brief explanation of each header:   
+
+### <fcntl.h> (File Control):
+This header file provides functions and symbols for working with file control operations. In the context of the example code I provided earlier, it's used for opening files (open() function) and controlling file-related properties.
+
+### <unistd.h> (Unix Standard): 
+This header file provides access to various standard POSIX operating system functions, including file I/O operations like close().
+
+### <sys/ioctl.h> (Input/Output Control): 
+This header file contains definitions for the ioctl() system call, which is used for controlling various devices and file-related operations. In the context of the example code, it's used for setting the I2C slave address with I2C_SLAVE.    
+
+Including these headers is necessary for the proper functioning of the code that interacts with I2C devices using the i2c-dev interface on Linux systems, including the Raspberry Pi. The code snippet provided earlier assumed these headers would be included, as they are essential for the required functions and system calls used in the program.   
