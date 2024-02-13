@@ -200,6 +200,12 @@ nproc
 ```
 DEPMOD  4.14.52-rt34-v7+
 ```
+
+**Note:**
+Somtimes after enter `make -j4 zImage`, error apeared:
+```make: *** No rule to make target 'zImage'.  Stop.```
+Confirm that zImage is indeed the correct target for your build. Depending on the kernel version and configuration, the target may be different. For example, it might be Image instead of zImage. You can check the available build targets by running make help.
+
 You are going to need this information for the kernel deployment.   
     
 Then, make just a blob of data at the end of the kernel image typing:  
