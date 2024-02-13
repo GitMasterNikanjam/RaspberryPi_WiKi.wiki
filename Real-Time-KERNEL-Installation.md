@@ -181,6 +181,7 @@ CONFIG_PREEMPT_RT_FULL and HIGH_RES_TIMERS are set correctly per default. CONFIG
 
 7)- Build and install the kernel.   
 
+- **for 32bit versions:**  
 ```
 ~/rpi-kernel/linux$ make -j4 zImage 
 ~/rpi-kernel/linux$ make -j4 modules 
@@ -188,6 +189,16 @@ CONFIG_PREEMPT_RT_FULL and HIGH_RES_TIMERS are set correctly per default. CONFIG
 ~/rpi-kernel/linux$ make -j4 modules_install 
 ~/rpi-kernel/linux$ make -j4 dtbs_install 
 ```
+
+- **for 64bit versions:**  
+```
+~/rpi-kernel/linux$ make -j4 Image.gz   
+~/rpi-kernel/linux$ make -j4 modules 
+~/rpi-kernel/linux$ make -j4 dtbs 
+~/rpi-kernel/linux$ make -j4 modules_install 
+~/rpi-kernel/linux$ make -j4 dtbs_install 
+```
+
 Choose the right -jX parameter according to the number of processors that your host computer has. In my case 4.   
 -jX option is setting for number of core of cpu to use building kernel.     
 for know how many cpu cores are available for you host computer, use this command:     
