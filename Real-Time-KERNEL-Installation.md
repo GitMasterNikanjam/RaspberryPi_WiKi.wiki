@@ -163,7 +163,14 @@ F)- Select “Timers subsystem –>”
 G)- Uncheck “Old Idle dynticks config” SEE: [Linux PREEMPT-RT kernel tuning example for EPICS IOC](https://epics.anl.gov/tech-talk/2018/msg01803.php)   
 H)- Select “Timer tick handling (Idle dynticks system (tickles idle)) —>”    
 I)- Check “Periodic timer ticks (constant rate, no dynticks)”   
-J)- Save and Exit   
+J)- Check "Compile also drivers which will not load" at "General setup" Window       
+K)- Go to Kernel Features --> Timer frequency         
+L)- Change frequency to 500Hz or 1000Hz     
+M)- Go to Device Drivers --> I2C Support -->      
+N)- Check I2C support and I2C device interface    
+O)- Go to General setup -->     
+P)- Check "Enable kernel headers through /sys/kernel/kheaders.tar.xz"      
+Q)- Save and Exit   
 
 ```
 make menuconfig
