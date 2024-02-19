@@ -109,7 +109,7 @@ You need to set the following variable before starting to configure and/or compi
 . For 64-bit Configs:
 ```
 ~/rpi-kernel$ export ARCH=arm64
-~/rpi-kernel$ export CROSS_COMPILE=aarch64-linux-gnu-```   
+~/rpi-kernel$ export CROSS_COMPILE=aarch64-linux-gnu-  
 ~/rpi-kernel$ export INSTALL_MOD_PATH=~/rpi-kernel/rt-kernel
 ~/rpi-kernel$ export INSTALL_DTBS_PATH=~/rpi-kernel/rt-kernel
 ```
@@ -168,9 +168,10 @@ K)- Go to Kernel Features --> Timer frequency
 L)- Change frequency to 500Hz or 1000Hz     
 M)- Go to Device Drivers --> I2C Support -->      
 N)- Check I2C support and I2C device interface    
-O)- Go to General setup -->     
-P)- Check "Enable kernel headers through /sys/kernel/kheaders.tar.xz"      
-Q)- Save and Exit   
+O)  Check "Broadcom BCM2835 I2C controller" from "Device Drivers --> I2C support --> I2C Hardware Bus support"     
+P)- Go to General setup -->     
+Q)- Check "Enable kernel headers through /sys/kernel/kheaders.tar.xz"      
+R)- Save and Exit   
 
 ```
 make menuconfig
