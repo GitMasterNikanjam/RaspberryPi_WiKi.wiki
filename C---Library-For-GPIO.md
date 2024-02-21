@@ -1,10 +1,218 @@
-GPIO (General Purpose Input/Output) libraries for Raspberry Pi are essential for interfacing with external hardware components and sensors. Two popular libraries for working with GPIO on Raspberry Pi are WiringPi and bcm2835.  
+When it comes to accessing GPIO (General Purpose Input/Output) pins on a Raspberry Pi using C or C++, there are several libraries available. These libraries provide interfaces to interact with GPIO pins programmatically. Here are some of the most commonly used ones, sorted by popularity and functionality:    
 
+### WiringPi:    
 
-Certainly! GPIO (General Purpose Input/Output) libraries for Raspberry Pi are essential for interfacing with external hardware components and sensors. Two popular libraries for working with GPIO on Raspberry Pi are WiringPi and bcm2835.
+WiringPi is one of the most popular GPIO libraries for Raspberry Pi.    
+It provides a simple interface for accessing GPIO pins, including digital I/O, PWM, and SPI.    
+Supports C/C++ and other languages through wrappers.    
+Developed by Gordon Henderson.    
+Website: [WiringPi](http://wiringpi.com/)    
+
+### BCM2835:    
+
+BCM2835 library provides access to GPIO, SPI, and I2C peripherals on the Raspberry Pi.   
+It's a low-level library, giving you direct register access.   
+Useful for more advanced users who need fine-grained control over hardware.    
+Website: BCM2835   
+
+### pigpio:    
+
+pigpio is a library for the Raspberry Pi GPIO control, which includes GPIO, PWM, and servo control.    
+It offers a daemon that can be used to control GPIO pins remotely over the network.    
+Supports Python, C, and other languages.   
+Developed by Joan, who also created WiringPi.   
+Website: pigpio   
+
+### libgpiod:    
+
+libgpiod is a C library and tools for interacting with the GPIO character device in Linux.    
+Provides a modern and robust interface to GPIO, supporting GPIO manipulation, event detection, and line configuration.    
+Not specific to Raspberry Pi but widely used across various Linux-based platforms.    
+Website: libgpiod  
+  
+### sysfs interface:     
+
+The sysfs interface provides GPIO access through the /sys/class/gpio file system.    
+While not a library per se, it's a built-in feature of the Linux kernel.    
+Allows GPIO access by reading and writing to files in the sysfs filesystem.    
+Provides basic GPIO functionality but lacks some features compared to other libraries.    
+This interface can be accessed directly from C or C++ programs without the need for additional libraries.   
+ 
+**These libraries provide different levels of abstraction and functionality, catering to various requirements and preferences of developers. Depending on your project's needs and your familiarity with low-level hardware programming, you can choose the library that best fits your use case.**    
+
+there are a few other libraries for accessing GPIO on Raspberry Pi using C or C++. While these may not be as widely used or feature-rich as the ones mentioned earlier, they still offer alternatives for specific use cases:   
+
+### RPi.GPIO:   
+
+Originally developed for Python, RPi.GPIO also has a C extension available.    
+Provides basic GPIO functionality similar to its Python counterpart.    
+Suitable for users already familiar with RPi.GPIO in Python who want to use a similar interface in C or C++.    
+Website: RPi.GPIO   
+
+### PiGPIO:   
+
+PiGPIO is a library for controlling the GPIO pins of a Raspberry Pi using C or C++.   
+It's a lightweight library designed for simple GPIO tasks.    
+Offers basic GPIO manipulation functions.    
+Website: PiGPIO   
+ 
+### MMAL (Multi-Media Abstraction Layer):    
+
+MMAL is primarily a multimedia framework on the Raspberry Pi, but it also provides access to camera and video functionality, which may indirectly involve GPIO control.   
+While not a dedicated GPIO library, it can be used for GPIO-related tasks in multimedia applications.   
+Suitable for projects requiring multimedia functionalities along with GPIO control.     
+Website: MMAL   
+
+**These libraries provide additional options for developers working with GPIO on Raspberry Pi in C or C++. Depending on your specific requirements, one of these libraries might be a better fit for your project.**      
+
+Here are a couple more libraries for accessing GPIO on Raspberry Pi using C or C++:    
+
+### libbcm2835:     
+
+Similar to BCM2835 library, libbcm2835 provides access to GPIO, SPI, I2C, and PWM on Raspberry Pi.    
+Offers a simple and straightforward API for GPIO operations.    
+It's a lightweight library suitable for basic GPIO tasks.    
+Website: libbcm2835    
+
+### libperiphery:    
+
+libperiphery is a peripheral I/O (GPIO, SPI, I2C, PWM) library for Linux using C or C++.    
+Supports multiple platforms including Raspberry Pi.    
+Provides a clean and easy-to-use interface for GPIO access.   
+Offers features like GPIO polling and interrupts.    
+Website: libperiphery     
+
+**These libraries add to the list of options available for developers working with GPIO on Raspberry Pi using C or C++. Depending on your project requirements and personal preferences, you can explore these libraries to find the best fit.**
+
+here's a sorted list of GPIO libraries for Raspberry Pi using C or C++, considering popularity, functionality, and community support:   
+
+**WiringPi**    
+**pigpio**   
+**libgpiod**  
+**BCM2835**    
+**libbcm2835**   
+**libperiphery**   
+**RPi.GPIO**   
+**PiGPIO**   
+**MMAL**   
+
+let's compare these GPIO libraries for Raspberry Pi in terms of various aspects:   
+
+### WiringPi:    
+
+**Pros:**   
+- Simple and easy-to-use API.   
+- Good documentation and community support.   
+- Supports a wide range of functions including GPIO, PWM, and SPI.  
+**Cons:**  
+- Development has halted, and there are concerns about its future compatibility with newer Raspberry Pi models.   
+- Some users find its performance to be lacking compared to other libraries.  
+ 
+### pigpio:   
+
+**Pros:**    
+- Provides comprehensive functionality including GPIO, PWM, and servo control.   
+- Supports remote GPIO access over the network.    
+- Active development and good community support.   
+**Cons:**   
+- Requires running a daemon for network access, which might be considered overhead for some applications.   
+- Initialization overhead can be higher compared to other libraries.   
+
+### libgpiod:   
+
+**Pros:**   
+- Modern, robust, and standardized interface.   
+- Provides advanced features like event detection and line configuration.   
+- Not specific to Raspberry Pi, making it suitable for use across various Linux-based platforms.   
+**Cons:**  
+- Overhead of using the character device interface might be higher compared to direct register access.   
+- Requires Linux kernel 4.8 or newer.  
+
+### BCM2835:    
+
+**Pros:**   
+- Provides direct register access for low-level GPIO control.   
+- Lightweight and suitable for advanced users who need fine-grained control.   
+**Cons:**   
+- Requires understanding of the Raspberry Pi's hardware registers, making it less beginner-friendly.   
+- Lack of high-level abstractions might result in more complex code for simple tasks.    
+
+### libbcm2835:    
+
+**Pros:**    
+- Similar to BCM2835 but with a more user-friendly API.   
+- Provides access to GPIO, SPI, I2C, and PWM.   
+**Cons:**   
+- Limited documentation compared to other libraries.   
+- Not as actively maintained as some other options.    
+
+### libperiphery:   
+
+**Pros:**   
+- Supports multiple platforms including Raspberry Pi.   
+- Provides clean and easy-to-use API.   
+- Offers advanced features like GPIO polling and interrupts.   
+**Cons:**   
+- Less widely known compared to some other libraries.   
+- Might have fewer community resources and tutorials available.   
+
+### RPi.GPIO:   
+
+**Pros:**    
+- Familiar interface for users already accustomed to RPi.GPIO in Python.   
+- Simple and straightforward for basic GPIO tasks.   
+**Cons:**    
+- C extension might not be as widely used or supported as the Python version.   
+- Limited functionality compared to more comprehensive libraries.   
+
+### PiGPIO:   
+ 
+**Pros:**   
+- Lightweight library suitable for simple GPIO tasks.   
+- Developed by the same author as pigpio.    
+**Cons:**   
+- Limited functionality compared to other libraries like pigpio.   
+- May lack some advanced features required for more complex projects.   
+
+### MMAL:    
+
+**Pros:**    
+- Primarily designed for multimedia applications but can indirectly access GPIO for certain tasks.   
+**Cons:**    
+- Not a dedicated GPIO library, so functionality is limited compared to purpose-built GPIO libraries.   
+- Requires integration with multimedia functionalities, which might not be suitable for all projects.   
+- These comparisons should help you evaluate the different libraries based on your project requirements, familiarity with hardware programming, and the - - level of functionality and support you need.   
+
+-------------------------------------------
+
+**WiringPi** and **pigpio** are among the most popular GPIO libraries for Raspberry Pi, both with sizable communities and good documentation.    
+
+### WiringPi:    
+
+WiringPi has been widely used and has a relatively large community.    
+It offers good documentation and numerous tutorials available online.    
+However, it's worth noting that development on WiringPi has halted, which might affect its future compatibility with newer Raspberry Pi models.    
+
+### pigpio:     
+
+pigpio is also highly popular and actively maintained.    
+It has a large community of users and good documentation.    
+pigpio's documentation includes comprehensive explanations and examples for its various features.    
+Additionally, pigpio provides features like remote GPIO access over the network, which can be useful for certain applications.   
+
+Considering popularity, community size, and documentation quality, **pigpio** stands out as a strong choice for GPIO programming on Raspberry Pi, especially for projects that require remote GPIO access or more advanced features. However, **WiringPi** remains a viable option as well, particularly for projects where remote access is not a requirement and compatibility with newer Raspberry Pi models is not a concern.        
+
+**WiringPi** has been deprecated and is no longer actively maintained. This means that while it may still work for existing projects, it's not recommended for new development, especially considering potential compatibility issues with newer Raspberry Pi models and future software updates.    
+
+In light of **WiringPi's** deprecation, **pigpio** remains a strong alternative, offering similar functionality along with active maintenance and community support. Other libraries like **libgpiod** and BCM2835 also provide viable alternatives, each with its own set of features and community support.       
+
+It's important for developers to choose a GPIO library that is actively maintained, well-documented, and suitable for their specific project requirements. Considering the deprecation of **WiringPi**, exploring alternative libraries like **pigpio** would be advisable for new Raspberry Pi projects requiring GPIO access.      
 
 ## WiringPi   
-WiringPi is a popular C/C++ library for Raspberry Pi GPIO access. It provides a simple and straightforward interface to control GPIO pins. Developed by Gordon Henderson, WiringPi offers functions to configure and manipulate GPIO pins, PWM, I2C, SPI, and more. It supports various Raspberry Pi models and is widely used in the Raspberry Pi community. WiringPi is user-friendly and includes detailed documentation, making it a good choice for beginners.
+
+**⚠️ This library was deprecated by its author in August 2019. As of 31st October 2023 nobody has shown an interest in properly maintaining it. Between this, and changes to GPIO in Rasberry Pi OS Bookworm and on the Raspberry Pi 5, this project is going nowhere. It has been archived to more clearly indicate this status.** 
+
+**WiringPi** is a popular C/C++ library for Raspberry Pi GPIO access. It provides a simple and straightforward interface to control GPIO pins. Developed by Gordon Henderson, WiringPi offers functions to configure and manipulate GPIO pins, PWM, I2C, SPI, and more. It supports various Raspberry Pi models and is widely used in the Raspberry Pi community. WiringPi is user-friendly and includes detailed documentation, making it a good choice for beginners.
 
 To install WiringPi on your Raspberry Pi, you can use the following commands: 
 
