@@ -302,3 +302,72 @@ int main() {
 }
 ```
 **Both WiringPi and bcm2835 are well-documented and widely used libraries, but WiringPi is often recommended for its higher-level abstractions and ease of use, while bcm2835 is preferred for low-level, optimized applications. Your choice between the two will depend on your project requirements and your familiarity with GPIO programming on the Raspberry Pi.**
+
+## pigpio
+
+To install and use the pigpio library on a Raspberry Pi, you'll need to follow these steps:    
+
+Installation:    
+
+First, ensure your Raspberry Pi is connected to the internet.   
+
+Open a terminal window on your Raspberry Pi.    
+
+Update the package list and install the pigpio library by running the following commands:   
+```
+sudo apt update
+sudo apt install pigpio
+```
+Once the installation is complete, pigpio should be installed on your Raspberry Pi.   
+
+Starting the pigpio Daemon:   
+
+The pigpio library requires a daemon to be running in the background for GPIO access. You can start the pigpio daemon by running:   
+```
+sudo pigpiod
+```
+This command starts the pigpio daemon, which allows your programs to access GPIO pins.   
+Using pigpio in Your C/C++ Program:   
+
+Now, you can write your C/C++ program to interact with GPIO pins using the pigpio library.   
+
+Ensure that you include the pigpio.h header file in your C/C++ program.   
+
+Here's a simple example program that blinks an LED connected to GPIO pin 18:   
+```cpp
+#include <pigpio.h>
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    if (gpioInitialise() < 0) {
+        printf("pigpio initialization failed.\n");
+        return 1;
+    }
+
+    gpioSetMode(18, PI_OUTPUT); // Set GPIO 18 as output
+
+    while(1) {
+        gpioWrite(18, 1); // Turn LED on
+        sleep(1);         // Delay for 1 second
+        gpioWrite(18, 0); // Turn LED off
+        sleep(1);         // Delay for 1 second
+    }
+
+    gpioTerminate(); // Release resources
+    return 0;
+}
+```
+Compile your program with the pigpio library. For example, if your program is named blink.c, you can compile it using:   
+```
+gcc -o blink blink.c -lpigpio -lrt -lpthread
+```
+Running Your Program:
+
+After compiling, you can run your program by executing the compiled binary:   
+```
+./blink
+```
+You should see the LED connected to GPIO pin 18 blinking on and off.    
+
+That's it! You've now installed and used the pigpio library to control GPIO pins on your Raspberry Pi using C/C++. Make sure to consult the pigpio documentation for more advanced usage and features.    
