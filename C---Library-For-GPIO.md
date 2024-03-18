@@ -282,6 +282,15 @@ cd bcm2835-1.68
 make
 sudo make install
 ```  
+For Using the Library, Including the library header file
+
+```#include <bcm2835.h>```
+
+When you compile you also need to include -lbcm2835 so the libraries object file is added to the final compilation.
+For example at the command line:
+
+```gcc clk.c -o clk -lbcm2835```
+
 The configure script ensures that the library is configured for your system, and make compiles the source code.   
 
 Example C++ code snippet using bcm2835:  
@@ -301,6 +310,7 @@ int main() {
     return 0;
 }
 ```
+
 **Both WiringPi and bcm2835 are well-documented and widely used libraries, but WiringPi is often recommended for its higher-level abstractions and ease of use, while bcm2835 is preferred for low-level, optimized applications. Your choice between the two will depend on your project requirements and your familiarity with GPIO programming on the Raspberry Pi.**
 
 ## pigpio
