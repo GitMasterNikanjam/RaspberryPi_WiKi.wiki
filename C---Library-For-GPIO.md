@@ -310,6 +310,10 @@ int main() {
     return 0;
 }
 ```
+For compile the code enter: ``` gcc test.c -o test -l bcm2835  ```
+for run: ``` sudo ./test```
+
+if the code compile and run without any error, bcm2835 library successfully installed.
 
 **Both WiringPi and bcm2835 are well-documented and widely used libraries, but WiringPi is often recommended for its higher-level abstractions and ease of use, while bcm2835 is preferred for low-level, optimized applications. Your choice between the two will depend on your project requirements and your familiarity with GPIO programming on the Raspberry Pi.**
 
