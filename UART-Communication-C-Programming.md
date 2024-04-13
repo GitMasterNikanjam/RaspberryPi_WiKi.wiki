@@ -61,7 +61,24 @@ Example: **open("/dev/ttyS0", O_RDWR);**
 
 ### Additional Options:   
 
-You can combine multiple flags using bitwise OR (|) to specify additional options. For example, you can use O_CREAT to create the file if it doesn't exist, O_EXCL to ensure that the file is newly created, or O_APPEND to append data to the end of the file.   
+You can combine multiple flags using bitwise OR (|) to specify additional options. For example, you can use **O_CREAT** to create the file if it doesn't exist, **O_EXCL** to ensure that the file is newly created, or **O_APPEND** to append data to the end of the file.   
 Example: **open("/dev/ttyS0", O_RDWR | O_CREAT | O_APPEND);**   
 
-When working with UART communication, it's common to open the UART device file in read-write mode (O_RDWR) if bidirectional communication is needed. You may also choose between blocking and non-blocking modes based on your application's requirements for handling read and write operations.
+The **O_NOCTTY** option, when used with the **open()** function, is typically employed in UNIX-like operating systems to prevent the file descriptor from becoming the controlling terminal for the process.    
+Example:   
+// Open UART device file in read-only mode, prevent it from becoming the controlling terminal   
+**int uart_fd = open("/dev/ttyS0", O_RDONLY | O_NOCTTY);**  
+
+
+When working with UART communication, it's common to open the UART device file in read-write mode (O_RDWR) if bidirectional communication is needed. You may also choose between blocking and non-blocking modes based on your application's requirements for handling read and write operations.   
+
+### Example
+** Open Uart in nonblocking, noctty, read and write options.  
+```cpp
+    // Open UART device file in read-write mode, prevent it from becoming the controlling terminal, and set non-blocking mode
+    int uart_fd = open("/dev/ttyS0", O_RDWR | O_NOCTTY | O_NONBLOCK);
+    if (uart_fd == -1) {
+        std::cerr << "Error opening UART device file: " << strerror(errno) << std::endl;
+        return 1;
+    }
+```  
