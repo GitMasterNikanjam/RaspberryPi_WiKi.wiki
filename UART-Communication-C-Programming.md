@@ -20,8 +20,10 @@ Alternatively, you can use libraries like WiringPi or BCM2835, which provide hig
 ---------------------------------
 ## <fcntl.h> Library
 
-The '#include <fcntl.h>' directive is a preprocessor directive in C and C++ that includes the definitions and declarations needed for performing file control operations. The name **"fcntl"** stands for "file control". This header file provides constants and function prototypes for various file-related operations, including opening files, setting file status flags, and file descriptor manipulation.    
+The '#include <fcntl.h>' directive is a preprocessor directive in C and C++ that includes the definitions and declarations needed for performing file control operations. The name **"fcntl"** stands for "file control". This header file provides constants and function prototypes for various file-related operations, including opening files, setting file status flags, and file descriptor manipulation.      
 
+While it's possible to use **<fcntl.h>** alone for file I/O operations, including **<unistd.h>** alongside it provides a more comprehensive set of functions and constants that are commonly used in systems programming, making your code more portable and easier to maintain.    
+ 
 Some commonly used functions and constants defined in **fcntl.h** include:   
 
 **open():** Used to open files and devices.     
@@ -176,3 +178,63 @@ By configuring UART settings correctly, you ensure that both devices can communi
 **cfsetispeed** and **cfsetospeed** are two functions used to set the input and output baud rates, respectively, for a terminal device using the **termios** interface in C programming. Here's the difference between them:    
 The line **uart_config.c_cflag |= CS8;** is a bitwise operation that sets the number of data bits to eight (CS8 stands for 8 data bits) in the **termios** structure uart_config.    
 The line **uart_config.c_cflag &= ~CSIZE;** is a bitwise operation that clears the current setting for character size (CSIZE) in the **termios** structure uart_config.   
+
+---------------------------
+## Example:
+**Full example for read and write uart in non blocking mode:**   
+```cpp
+#include <iostream>
+#include <fcntl.h>
+#include <unistd.h>
+#include <termios.h>
+#include <cstring>
+#include <cerrno>
+
+int main() {
+    // Open UART device file in read-write mode, prevent it from becoming the controlling terminal, and set non-blocking mode
+    int uart_fd = open("/dev/ttyS0", O_RDWR | O_NOCTTY | O_NONBLOCK);
+    if (uart_fd == -1) {
+        std::cerr << "Error opening UART device file: " << strerror(errno) << std::endl;
+        return 1;
+    }
+
+    // Configure UART settings
+    struct termios uart_config;
+    tcgetattr(uart_fd, &uart_config);
+    cfsetispeed(&uart_config, B115200); // Set baud rate to 115200
+    cfsetospeed(&uart_config, B115200);
+    uart_config.c_cflag &= ~PARENB; // No parity
+    uart_config.c_cflag &= ~CSTOPB; // 1 stop bit
+    uart_config.c_cflag &= ~CSIZE;  // 8 data bits
+    uart_config.c_cflag |= CS8;
+    tcsetattr(uart_fd, TCSANOW, &uart_config);
+
+    // Example read operation (non-blocking)
+    char read_buffer[255];
+    int bytes_read = read(uart_fd, read_buffer, sizeof(read_buffer));
+    if (bytes_read == -1 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
+        // No data available for reading
+        std::cout << "No data available for reading" << std::endl;
+    } else if (bytes_read > 0) {
+        // Data read successfully
+        read_buffer[bytes_read] = '\0'; // Null-terminate the string
+        std::cout << "Received: " << read_buffer << std::endl;
+    }
+
+    // Example write operation (non-blocking)
+    const char* write_buffer = "Hello UART!";
+    int bytes_written = write(uart_fd, write_buffer, strlen(write_buffer));
+    if (bytes_written == -1 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
+        // Transmit buffer is full, cannot write
+        std::cout << "Transmit buffer is full, cannot write" << std::endl;
+    } else if (bytes_written > 0) {
+        // Data written successfully
+        std::cout << "Data written successfully" << std::endl;
+    }
+
+    // Close UART
+    close(uart_fd);
+
+    return 0;
+}
+```
