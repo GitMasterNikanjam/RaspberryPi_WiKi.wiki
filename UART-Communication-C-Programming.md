@@ -7,15 +7,15 @@ Here's a basic overview of how you can use UART communication in C++ programming
 Raspberry Pi 4B has several UART interfaces available. The primary UART (UART0) is typically used for the console, but you can also use the secondary UART (UART1) for your own purposes.   
 Make sure your Raspberry Pi 4B is powered off before connecting any external devices to the GPIO pins.   
 
-##Enable UART:   
+## Enable UART:    
 
 By default, the UART pins on Raspberry Pi are assigned to the Linux console. You may need to disable the console and enable UART for general-purpose use.    You can do this through the Raspberry Pi configuration tool or by editing the /boot/config.txt file.   
 
-## C++ Programming:   
+## C++ Programming:     
 
 In your C++ code, you'll need to open the UART device file for reading and writing. The device file for UART1 on Raspberry Pi 4B is typically /dev/ttyS0.
-You can use standard file I/O functions like open(), read(), write(), and close() to interact with the UART device.   
-Alternatively, you can use libraries like WiringPi or BCM2835, which provide higher-level functions for working with GPIO including UART.   
+You can use standard file I/O functions like open(), read(), write(), and close() to interact with the UART device.      
+Alternatively, you can use libraries like WiringPi or BCM2835, which provide higher-level functions for working with GPIO including UART.      
 ---------------------------------
 ## <fcntl.h> Library
 
