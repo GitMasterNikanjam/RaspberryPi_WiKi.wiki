@@ -240,7 +240,7 @@ int main() {
 ```
 ---------------------
 ## Example:
-**Reading raw NMEA GPS data from uart port in non blocking mode:**  
+**Reading all data available from uart port in non blocking mode:**  
 ```cpp
 #include <iostream>
 #include <fcntl.h>
@@ -296,6 +296,111 @@ int main() {
         }
     }
 
+    return 0;
+}
+```
+-----------------------------
+## Example:
+**Read GPS NMEA data and convert it to states:**
+```cpp
+#include <iostream>
+#include <fcntl.h>
+#include <unistd.h>
+#include <termios.h>
+#include <cstring>
+#include <cerrno>
+#include <sys/ioctl.h>  // Required for ioctl() function -> for get avilable char in uart recieved.
+#include "TinyGPS++.h"  // for gps data parsing.
+#include <iomanip>      // For cout precision setting.
+
+using namespace std;
+
+char *gpsStream;        // Pointer for GPS data stream.
+
+// The TinyGPSPlus object
+TinyGPSPlus gps;
+
+int main() {
+
+    // Open UART device file in read-write mode, prevent it from becoming the controlling terminal, and set non-blocking mode
+    int uart_fd = open("/dev/ttyS0", O_RDWR | O_NOCTTY | O_NONBLOCK);
+    if (uart_fd == -1) {
+        std::cerr << "Error opening UART device file: " << strerror(errno) << std::endl;
+        return 1;
+    }
+
+    // Configure UART settings
+    struct termios uart_config;
+    tcgetattr(uart_fd, &uart_config);
+    cfsetispeed(&uart_config, B115200); // Set baud rate to 115200
+    cfsetospeed(&uart_config, B115200);
+    uart_config.c_cflag &= ~PARENB; // No parity
+    uart_config.c_cflag &= ~CSTOPB; // 1 stop bit
+    uart_config.c_cflag &= ~CSIZE;  // 8 data bits
+    uart_config.c_cflag |= CS8;
+    tcsetattr(uart_fd, TCSANOW, &uart_config);
+
+    while(true)
+    {
+        uart_fd = open("/dev/ttyS0", O_RDWR | O_NOCTTY | O_NONBLOCK);
+        // Example read operation (non-blocking)
+
+        // Check number of characters available in UART receive buffer
+        int available_chars;
+        ioctl(uart_fd, FIONREAD, &available_chars);
+
+        if (available_chars > 0) {
+
+            char read_buffer[available_chars];
+            int bytes_read = read(uart_fd, &read_buffer, sizeof(read_buffer));
+            if (bytes_read == -1 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
+                // No data available for reading
+                std::cout << "No data received on uart" << std::endl;
+            } else if (bytes_read > 0) 
+            {
+                // Data read successfully
+                read_buffer[bytes_read] = '\0'; // Null-terminate the string
+                //std::cout << read_buffer;
+                gpsStream = read_buffer;
+                while (*gpsStream)
+                    if(gps.encode(*gpsStream++))
+                    {
+                        if(gps.location.isUpdated())
+                        {
+                            cout<< std::fixed << setprecision(10)<< gps.location.lat()<< ", ";
+                            cout<< std::fixed << setprecision(10)<< gps.location.lng()<< ", ";
+                            cout<< std::fixed << setprecision(10)<< gps.altitude.meters()<< endl;
+                        }
+                    }
+            }
+
+            /*  GPS method for get data:
+            gps.satellites.value()
+            gps.satellites.isValid()
+            gps.hdop.hdop()
+            gps.hdop.isValid()
+            gps.location.lat()
+            gps.location.isValid()
+            gps.location.lng()
+            gps.location.isValid()
+            gps.altitude.meters()
+            gps.altitude.isValid()
+            gps.speed.kmph()
+            gps.speed.isValid()
+            gps.course.deg()
+            gps.course.isValid()
+            gps.date.month()
+            gps.date.day()
+            gps.date.year()
+            gps.time.hour()
+            gps.time.minute()
+            gps.time.second()
+            */
+        }
+        // Close UART
+        close(uart_fd);
+    }
+    
     return 0;
 }
 ```
