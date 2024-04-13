@@ -16,6 +16,7 @@ By default, the UART pins on Raspberry Pi are assigned to the Linux console. You
 In your C++ code, you'll need to open the UART device file for reading and writing. The device file for UART1 on Raspberry Pi 4B is typically /dev/ttyS0.
 You can use standard file I/O functions like open(), read(), write(), and close() to interact with the UART device.      
 Alternatively, you can use libraries like WiringPi or BCM2835, which provide higher-level functions for working with GPIO including UART.      
+
 ---------------------------------
 ## <fcntl.h> Library
 
