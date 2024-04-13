@@ -238,3 +238,64 @@ int main() {
     return 0;
 }
 ```
+---------------------
+## Example:
+**Reading raw NMEA GPS data from uart port in non blocking mode:**  
+```cpp
+#include <iostream>
+#include <fcntl.h>
+#include <unistd.h>
+#include <termios.h>
+#include <cstring>
+#include <cerrno>
+#include <sys/ioctl.h> // Required for ioctl() function
+
+int main() {
+    // Open UART device file in read-write mode, prevent it from becoming the controlling terminal, and set non-blocking mode
+    int uart_fd = open("/dev/ttyS0", O_RDWR | O_NOCTTY | O_NONBLOCK);
+    if (uart_fd == -1) {
+        std::cerr << "Error opening UART device file: " << strerror(errno) << std::endl;
+        return 1;
+    }
+
+    // Configure UART settings
+    struct termios uart_config;
+    tcgetattr(uart_fd, &uart_config);
+    cfsetispeed(&uart_config, B115200); // Set baud rate to 115200
+    cfsetospeed(&uart_config, B115200);
+    uart_config.c_cflag &= ~PARENB; // No parity
+    uart_config.c_cflag &= ~CSTOPB; // 1 stop bit
+    uart_config.c_cflag &= ~CSIZE;  // 8 data bits
+    uart_config.c_cflag |= CS8;
+    tcsetattr(uart_fd, TCSANOW, &uart_config);
+
+    while(true)
+    {
+        uart_fd = open("/dev/ttyS0", O_RDWR | O_NOCTTY | O_NONBLOCK);
+        // Example read operation (non-blocking)
+
+        // Check number of characters available in UART receive buffer
+        int available_chars;
+        ioctl(uart_fd, FIONREAD, &available_chars);
+
+        if (available_chars > 0) {
+
+            char read_buffer[available_chars];
+            int bytes_read = read(uart_fd, &read_buffer, sizeof(read_buffer));
+            if (bytes_read == -1 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
+                // No data available for reading
+                std::cout << "No data received on uart" << std::endl;
+            } else if (bytes_read > 0) {
+                // Data read successfully
+                read_buffer[bytes_read] = '\0'; // Null-terminate the string
+                std::cout << read_buffer;
+            }
+            // Close UART
+            close(uart_fd);
+
+        }
+    }
+
+    return 0;
+}
+```
