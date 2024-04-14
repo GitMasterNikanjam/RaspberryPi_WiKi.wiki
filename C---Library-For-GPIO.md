@@ -212,6 +212,8 @@ It's important for developers to choose a GPIO library that is actively maintain
 
 **⚠️ This library was deprecated by its author in August 2019. As of 31st October 2023 nobody has shown an interest in properly maintaining it. Between this, and changes to GPIO in Rasberry Pi OS Bookworm and on the Raspberry Pi 5, this project is going nowhere. It has been archived to more clearly indicate this status.** 
 
+An Unofficial mirror and ports of WiringPi project can found on https://github.com/WiringPi. This repository is the continuation of 'Gordon's wiringPi' which has been [deprecated](https://web.archive.org/web/20220405225008/http://wiringpi.com/wiringpi-deprecated/), a while ago.   
+
 **WiringPi** is a popular C/C++ library for Raspberry Pi GPIO access. It provides a simple and straightforward interface to control GPIO pins. Developed by Gordon Henderson, WiringPi offers functions to configure and manipulate GPIO pins, PWM, I2C, SPI, and more. It supports various Raspberry Pi models and is widely used in the Raspberry Pi community. WiringPi is user-friendly and includes detailed documentation, making it a good choice for beginners.
 
 To install WiringPi on your Raspberry Pi, you can use the following commands: 
