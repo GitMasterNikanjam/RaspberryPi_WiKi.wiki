@@ -21,7 +21,6 @@ Welcome to the RaspberryPi wiki!
 [Create Start‐Up Executable Programs](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Create-Start%E2%80%90Up-Executable-Programs)   
 [Disable Completely Bluetooth and WiFi](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Disable-Completely-Bluetooth-and-WiFi)   
 [Priority Setting Executable Applications](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Priority-Setting-Executable-Applications)    
-[Network TCP IP Programming in C](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Network-TCP-IP-Programming-in-C)     
 
 # Other Topics
 [SSH Communication](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/SSH-Communication)   
