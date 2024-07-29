@@ -30,3 +30,4 @@ Welcome to the RaspberryPi wiki!
 [V2Ray VPN on Linux](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/V2Ray-VPN-on-Linux)  
 [bcm2835 Library Precision Delay Problem](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/bcm2835-Library-Precision-Delay-Problem)   
 [UART Communication C Programming](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/UART-Communication-C-Programming)    
+[Set network IPv4 address](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Set-network-IPv4-address)
