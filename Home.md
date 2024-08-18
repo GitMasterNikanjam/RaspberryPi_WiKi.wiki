@@ -25,9 +25,9 @@ Welcome to the RaspberryPi wiki!
 # Other Topics
 [SSH Communication](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/SSH-Communication)   
 [VNC Server for Raspberry Pi](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/VNC-Server-for-Raspberry-Pi)     
-[Ubuntu Update Temporary failure resolving](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Ubuntu-Update-Temporary-failure-resolving)    
 [I2C Tools](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/I2C-Tools)  
 [V2Ray VPN on Linux](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/V2Ray-VPN-on-Linux)  
 [bcm2835 Library Precision Delay Problem](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/bcm2835-Library-Precision-Delay-Problem)   
 [UART Communication C Programming](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/UART-Communication-C-Programming)    
-[Set network IPv4 address](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Set-network-IPv4-address)
+[Set network IPv4 address](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Set-network-IPv4-address)   
+[Edit source list for Update packages](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Edit-source-list-for-Update-packages)  
