@@ -29,7 +29,7 @@ Welcome to the RaspberryPi wiki!
 [V2Ray VPN on Linux](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/V2Ray-VPN-on-Linux)  
 [bcm2835 Library Precision Delay Problem](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/bcm2835-Library-Precision-Delay-Problem)   
 [UART Communication C Programming](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/UART-Communication-C-Programming)    
-[Set network IPv4 address](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Set-network-IPv4-address)   
+[Network Setting](https://github.com/GitMasterNikanjam/RaspberryPi_WiKi/wiki/Network-Setting)     
 [Edit source list for Update packages](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Edit-source-list-for-Update-packages)   
 [How Check Disk Usage](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/How-Check-Disk-Usage)  
 [Creating backup of the Raspberry Pi File image](https://github.com/GitMasterNikanjam/RaspberryPi_utility/wiki/Creating-backup-of-the-Raspberry-Pi-File-image)
